@@ -36,6 +36,7 @@ export default function App() {
   const [front, setFront] = useState<IDCardState>({ original: null, processed: null, isProcessing: false, error: null });
   const [back, setBack] = useState<IDCardState>({ original: null, processed: null, isProcessing: false, error: null });
   const [activeTab, setActiveTab] = useState("upload");
+  const [zoom, setZoom] = useState(100);
 
   const handleFileUpload = async (side: 'front' | 'back', file: File) => {
     if (!file.type.startsWith('image/')) {
@@ -181,13 +182,37 @@ export default function App() {
                       <CardTitle className="text-lg text-[#E5E5E7]">A4 打印预览</CardTitle>
                       <CardDescription className="text-[#8E8E93]">正面在上，反面在下，标准 A4 布局</CardDescription>
                     </div>
-                    <div className="text-[10px] px-2 py-1 rounded bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 font-bold tracking-widest uppercase">
-                      A4 Standard
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2 bg-[#0A0A0B] border border-[#2C2C2E] rounded-lg px-2 py-1">
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="h-6 w-6 text-[#8E8E93] hover:text-[#D4AF37]"
+                          onClick={() => setZoom(Math.max(50, zoom - 10))}
+                        >
+                          <ChevronLeft size={16} />
+                        </Button>
+                        <span className="text-[10px] font-mono text-[#D4AF37] w-10 text-center">{zoom}%</span>
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="h-6 w-6 text-[#8E8E93] hover:text-[#D4AF37]"
+                          onClick={() => setZoom(Math.min(200, zoom + 10))}
+                        >
+                          <ChevronRight size={16} />
+                        </Button>
+                      </div>
+                      <div className="text-[10px] px-2 py-1 rounded bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 font-bold tracking-widest uppercase">
+                        A4 Standard
+                      </div>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="p-12 flex justify-center bg-[#0A0A0B]">
-                  <div className="relative bg-white shadow-[0_30px_60px_-12px_rgba(0,0,0,0.8)] w-full max-w-[440px] aspect-[1/1.414] p-[10%] flex flex-col items-center gap-[10%]">
+                <CardContent className="p-12 flex justify-center bg-[#0A0A0B] overflow-auto max-h-[700px] custom-scrollbar">
+                  <div 
+                    className="relative bg-white shadow-[0_30px_60px_-12px_rgba(0,0,0,0.8)] w-full max-w-[440px] aspect-[1/1.414] p-[10%] flex flex-col items-center gap-[10%] transition-transform duration-200 origin-top"
+                    style={{ transform: `scale(${zoom / 100})` }}
+                  >
                     {front.processed && (
                       <motion.div className="relative w-full">
                         <motion.img 
