@@ -1,0 +1,6 @@
+{
+  "name": "ID Card Scanner & Generator",
+  "description": "AI-powered tool to scan, rectify, and generate A4-sized ID card documents (front and back) for easy printing and export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
